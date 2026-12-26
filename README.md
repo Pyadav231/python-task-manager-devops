@@ -1,147 +1,297 @@
-# Python Task Manager – DevOps CI/CD Project
+# 🚀 Python Task Manager – DevOps CI/CD Pipeline
 
-A FastAPI CRUD application packaged with Docker and automated using GitHub Actions.
+A Python-based Task Manager REST API built using **FastAPI**, containerized with **Docker**, and automated using **GitHub Actions CI/CD**. The application is deployed on **Render**, with Docker images published to Docker Hub.
 
-## Features
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688?logo=fastapi)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions)
+![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest)
+![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render)
 
-- Create, list, retrieve, update, and delete tasks
-- SQLite database stored in a Docker volume
-- Health-check endpoint at `/health`
-- Automated API tests with Pytest
-- Docker image build and publish to Docker Hub
-- Optional automatic deployment trigger for Render
+---
 
-## Project structure
+## 📌 Project Overview
+
+This project demonstrates how to build, test, containerize, and deploy a Python application using modern DevOps practices.
+
+Whenever code is pushed to the `main` branch, GitHub Actions automatically:
+
+1. Checks out the source code.
+2. Sets up the Python environment.
+3. Installs project dependencies.
+4. Runs automated tests using Pytest.
+5. Builds a Docker image.
+6. Pushes the image to Docker Hub.
+7. Triggers deployment on Render.
+
+The deployment process runs only after successful testing and Docker image publishing.
+
+## 🏗️ Architecture
+
+```text
+       Developer
+           |
+           v
+      GitHub Push
+           |
+           v
+    GitHub Actions
+           |
+           v
+   Install Dependencies
+           |
+           v
+    Run Pytest Tests
+           |
+       Tests Pass?
+           |
+           v
+     Build Docker Image
+           |
+           v
+       Docker Hub
+           |
+           v
+      Render Deploy
+           |
+           v
+    Live FastAPI App
+```
+
+## ✨ Features
+
+- RESTful API built with FastAPI.
+- Create, read, update, and delete tasks.
+- SQLite database integration.
+- Automated testing using Pytest.
+- Docker image creation and containerization.
+- Docker Compose for container management.
+- Automated CI/CD using GitHub Actions.
+- Docker image publishing to Docker Hub.
+- Cloud deployment using Render.
+- Health check endpoint for application monitoring.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Backend programming |
+| FastAPI | REST API development |
+| SQLite | Database |
+| Pytest | Automated testing |
+| Docker | Containerization |
+| Docker Compose | Container orchestration |
+| Git & GitHub | Version control |
+| GitHub Actions | CI/CD automation |
+| Docker Hub | Image registry |
+| Render | Cloud deployment |
+
+## 📂 Project Structure
 
 ```text
 python-task-manager-devops/
+│
 ├── app/
 │   ├── __init__.py
 │   └── main.py
+│
 ├── tests/
 │   └── test_api.py
+│
 ├── .github/
 │   └── workflows/
 │       └── ci-cd.yml
-├── .dockerignore
-├── .gitignore
+│
 ├── Dockerfile
 ├── docker-compose.yml
-├── render.yaml
+├── .dockerignore
+├── .gitignore
 ├── requirements.txt
+├── render.yaml
 └── README.md
 ```
 
-## 1. Run locally
+## ⚙️ Getting Started
 
-Python 3.12 is recommended.
+### 1. Clone the Repository
 
 ```bash
-python -m venv .venv
+git clone https://github.com/YOUR_USERNAME/python-task-manager-devops.git
+
+cd python-task-manager-devops
 ```
 
-Windows PowerShell:
-```powershell
-.venv\Scripts\Activate.ps1
+### 2. Create Virtual Environment
+
+```bash
+python -m venv venv
 ```
 
-Install packages and start the API:
+Activate on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
+```
+
+### 4. Run the Application
+
+```bash
 uvicorn app.main:app --reload
 ```
 
-Open:
-- API docs: http://127.0.0.1:8000/docs
-- Health: http://127.0.0.1:8000/health
+Open in browser:
 
-## 2. Run tests
+- API Documentation: `http://127.0.0.1:8000/docs`
+- Health Check: `http://127.0.0.1:8000/health`
+
+## 🐳 Docker Setup
+
+### Build Docker Image
+
+```bash
+docker build -t python-task-manager .
+```
+
+### Run Docker Container
+
+```bash
+docker run -d -p 8000:8000 -v task_data:/data python-task-manager
+```
+
+### Using Docker Compose
+
+```bash
+docker compose up --build -d
+```
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+The named Docker volume ensures that SQLite database data persists when the container is recreated.
+
+## 🧪 Automated Testing
+
+This project uses Pytest to verify API functionality.
+
+Run tests locally:
 
 ```bash
 pytest -v
 ```
 
-## 3. Run with Docker
+Test coverage includes:
 
-```bash
-docker build -t python-task-manager .
-docker run --rm -p 8000:8000 -v task_data:/data python-task-manager
-```
+- Health check endpoint.
+- Creating and listing tasks.
+- Updating tasks.
+- Deleting tasks.
+- Handling missing tasks.
+- Input validation.
 
-Or use Docker Compose:
-```bash
-docker compose up --build -d
-docker compose logs -f
-docker compose down
-```
+## 🔄 CI/CD Pipeline – GitHub Actions
 
-The named volume `task_data` keeps SQLite data when the container is recreated. `docker compose down -v` also deletes that volume and its data.
+The CI/CD workflow is configured in:
 
-## 4. Push to GitHub
+`.github/workflows/ci-cd.yml`
 
-Create an empty GitHub repository, then run:
+### Continuous Integration (CI)
 
-```bash
-git init
-git add .
-git commit -m "Initial Task Manager DevOps project"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/python-task-manager-devops.git
-git push -u origin main
-```
+- Automatically triggered on pushes and pull requests to `main`.
+- Installs Python dependencies.
+- Executes automated tests.
+- Prevents deployment when tests fail.
 
-GitHub Actions runs the test job on pushes and pull requests to `main`. On a push to `main`, successful tests unlock the Docker publish and deployment jobs.
+### Continuous Deployment (CD)
 
-## 5. Configure Docker Hub publishing
+After successful testing:
 
-1. Create a Docker Hub repository named `python-task-manager`.
-2. Create a Docker Hub access token.
-3. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Add:
-   - `DOCKERHUB_USERNAME` = your Docker Hub username
-   - `DOCKERHUB_TOKEN` = the Docker Hub access token
+- Builds the Docker image.
+- Publishes the image to Docker Hub.
+- Tags images using `latest` and Git commit SHA.
+- Triggers Render deployment.
 
-Push a commit to `main`. The workflow will build and publish:
-- `YOUR_DOCKERHUB_USERNAME/python-task-manager:latest`
-- `YOUR_DOCKERHUB_USERNAME/python-task-manager:<commit-sha>`
+### GitHub Secrets Configuration
 
-## 6. Configure automatic Render deployment (optional)
+The following secrets are configured in GitHub:
 
-The included workflow triggers a Render deploy hook after Docker publishing.
+| Secret | Description |
+|---|---|
+| `DOCKERHUB_USERNAME` | Docker Hub username |
+| `DOCKERHUB_TOKEN` | Docker Hub access token |
+| `RENDER_DEPLOY_HOOK` | Render deployment hook URL |
 
-1. Create a Render Web Service using the Docker image from your Docker Hub repository.
-2. Set its image to `docker.io/YOUR_DOCKERHUB_USERNAME/python-task-manager:latest`.
-3. Configure a persistent disk mounted at `/data` so SQLite data survives redeployments.
-4. Set `DB_PATH=/data/tasks.db` in the service environment.
-5. In Render, create/copy the deploy hook URL.
-6. Add it in GitHub Actions secrets as `RENDER_DEPLOY_HOOK`.
+Secrets are stored securely in GitHub repository settings and are not exposed in the source code.
 
-The `render.yaml` is a starter blueprint; replace the Docker Hub username before using it. Render plan availability and persistent-disk support depend on the current plan. For a public deployment, verify these options in your Render dashboard.
+## 🌐 Deployment
 
-If you do not configure the Render secret, the deploy job safely skips deployment. CI tests and Docker publishing can still run.
+The application is deployed using Render.
 
-## API endpoints
+**Live Application:** [Add Your Render URL Here]
 
-| Method | Endpoint | Purpose |
+**API Documentation:** [Add Your Render URL Here]/docs
+
+**Health Check:** [Add Your Render URL Here]/health
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Health check |
-| POST | `/tasks` | Create a task |
-| GET | `/tasks` | List all tasks |
-| GET | `/tasks/{id}` | Get one task |
+| GET | `/health` | Check application health |
+| POST | `/tasks` | Create a new task |
+| GET | `/tasks` | Retrieve all tasks |
+| GET | `/tasks/{id}` | Retrieve a specific task |
 | PATCH | `/tasks/{id}` | Update a task |
 | DELETE | `/tasks/{id}` | Delete a task |
 
-## CI/CD concepts demonstrated
+## 📚 Key DevOps Concepts Learned
 
-- **Continuous Integration:** GitHub Actions installs dependencies and runs tests.
-- **Build automation:** Docker Buildx builds the container image.
-- **Artifact publishing:** The image is pushed to Docker Hub with `latest` and commit-SHA tags.
-- **Continuous Deployment:** A successful image publish triggers Render deployment.
-- **Secrets management:** Credentials are stored in GitHub repository secrets, not source code.
+Through this project, I gained practical experience with:
 
-## Troubleshooting
+- Continuous Integration and Continuous Deployment.
+- GitHub Actions workflow automation.
+- Docker images and containers.
+- Dockerfile creation and optimization.
+- Docker Compose.
+- Docker volumes and persistent storage.
+- Automated testing and CI pipeline validation.
+- Docker Hub image publishing.
+- GitHub Secrets management.
+- Cloud application deployment.
+- Application health checks and deployment logs.
 
-- Docker daemon errors: open Docker Desktop and wait until the engine is running.
-- Docker Hub login failure: check the username and access token secrets.
-- Tests fail locally: activate the virtual environment and run `pip install -r requirements.txt`.
-- Render deploy fails: verify the deploy hook secret, image visibility, and persistent disk configuration.
+## 🚀 Future Improvements
+
+- Add PostgreSQL database integration.
+- Implement authentication and authorization.
+- Add code coverage reporting.
+- Integrate application monitoring.
+- Add deployment notifications.
+- Implement Kubernetes-based deployment.
+
+## 👨‍💻 Author
+
+**Pawan Kumar Yadav**
+
+- GitHub: [@Pyadav231](https://github.com/Pyadav231)
+- LinkedIn: [https://www.linkedin.com/in/pawankydv23]
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
+
