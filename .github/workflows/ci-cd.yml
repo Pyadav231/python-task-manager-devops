@@ -1,5 +1,6 @@
 name: Python CI-CD Pipeline
 
+#this workflow is triggered on pushes and pull requests to the main branch, as well as manually via the workflow_dispatch event.
 on:
   push:
     branches: [ "main" ]
