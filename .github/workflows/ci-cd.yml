@@ -32,6 +32,8 @@ jobs:
       - name: Run tests
         env:
           PYTHONPATH: .
+          DB_PATH: /tmp/tasks.db
+          DATABASE_URL:sqlite: ////tmp/tasks.db
         run: pytest -v
 
   docker:
